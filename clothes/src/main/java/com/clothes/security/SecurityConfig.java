@@ -109,6 +109,12 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/products/**").permitAll()
 
                         // ===== USER =====
+                        .requestMatchers(HttpMethod.GET, "/carts/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.POST, "/carts/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.PUT, "/carts/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.DELETE, "/carts/items").hasRole("USER")
+
+
                         .requestMatchers(HttpMethod.GET, "/users/**")
                         .hasAnyRole("USER", "ADMIN")
 

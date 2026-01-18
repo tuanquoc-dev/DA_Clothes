@@ -53,9 +53,10 @@ function renderProducts(products) {
                                value="1">
 
                         <button class="btn btn-outline-primary mt-auto"
-                                onclick="addToCart(${p.id})">
+                            onclick="addToCart(${p.id}, '${p.name}', ${p.price}, '${imageUrl}')">
                             Thêm vào giỏ
                         </button>
+
                     </div>
                 </div>
             </div>
@@ -63,18 +64,3 @@ function renderProducts(products) {
     });
 }
 
-
-
-function addToCart(productId) {
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-    const item = cart.find(p => p.id === productId);
-    if (item) {
-        item.quantity++;
-    } else {
-        cart.push({ id: productId, quantity: 1 });
-    }
-
-    localStorage.setItem("cart", JSON.stringify(cart));
-    alert("Đã thêm vào giỏ hàng");
-}

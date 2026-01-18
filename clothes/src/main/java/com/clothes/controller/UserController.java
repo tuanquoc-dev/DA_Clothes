@@ -2,7 +2,6 @@ package com.clothes.controller;
 
 import com.clothes.exception.AuthException;
 import com.clothes.model.JwtResponse;
-import com.clothes.model.Product;
 import com.clothes.model.Role;
 import com.clothes.model.User;
 import com.clothes.service.RoleService;
@@ -109,8 +108,8 @@ public class UserController {
             SecurityContextHolder.getContext().setAuthentication(authentication);
             String jwt = jwtService.generateTokenLogin(authentication);
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            User currentUser = userService.findByUsername(user.getUsername());
-            return ResponseEntity.ok(new JwtResponse(jwt, currentUser.getId(), userDetails.getUsername(), userDetails.getAuthorities()));
+            Optional<User> currentUser = userService.findByUsername(user.getUsername());
+            return ResponseEntity.ok(new JwtResponse(jwt, currentUser.get().getId(), userDetails.getUsername(), userDetails.getAuthorities()));
         }catch (Exception e) {
             throw new AuthException("User is not authenticated or invalid credentials.");
         }
